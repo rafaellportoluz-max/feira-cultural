@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="Feira Cultural — IA no Trabalho. Projetos dos 5 grupos do 1º ano do Ensino Médio sobre Inteligência Artificial no mercado de trabalho."
+    />
+    <title>IA no Trabalho — Feira Cultural</title>
+
+    <!-- Fontes modernas (com fallback para fontes do sistema, caso esteja offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ===================================================================
+         ESTILO (embutido) — você normalmente não precisa mexer aqui.
+         =================================================================== -->
+    <style>
+      :root {
+        --fonte-titulo: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 45%, #22d3ee 100%);
+        --grad-suave: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(34, 211, 238, 0.14));
+        --raio: 18px;
+        --raio-sm: 12px;
+        --transicao: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      html[data-tema="escuro"] {
+        --bg: #0b1020;
+        --bg-2: #0f1530;
+        --superficie: rgba(255, 255, 255, 0.05);
+        --superficie-forte: rgba(255, 255, 255, 0.08);
+        --borda: rgba(255, 255, 255, 0.1);
+        --texto: #eef1ff;
+        --texto-suave: #aab2d5;
+        --sombra: 0 14px 40px rgba(0, 0, 0, 0.5);
+        --acento: #a5b4fc;
+      }
+      html[data-tema="claro"] {
+        --bg: #f5f6fc;
+        --bg-2: #eef0fb;
+        --superficie: #ffffff;
+        --superficie-forte: #ffffff;
+        --borda: rgba(20, 24, 60, 0.1);
+        --texto: #161a33;
+        --texto-suave: #5b6385;
+        --sombra: 0 14px 40px rgba(40, 50, 120, 0.12);
+        --acento: #6366f1;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--fonte-texto);
+        color: var(--texto);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        transition: background var(--transicao), color var(--transicao);
+      }
+      h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      code {
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        background: var(--superficie-forte);
+        border: 1px solid var(--borda);
+        padding: 0.1em 0.4em;
+        border-radius: 6px;
+        font-size: 0.85em;
+      }
+      .fundo {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: radial-gradient(120% 80% at 50% -10%, var(--bg-2), var(--bg) 60%);
+      }
+      .blob {
+        position: absolute;
+        width: 42vw;
+        height: 42vw;
+        max-width: 520px;
+        max-height: 520px;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.5;
+        animation: flutuar 18s ease-in-out infinite;
+      }
+      .blob--1 { background: #6366f1; top: -8%; left: -8%; }
+      .blob--2 { background: #22d3ee; bottom: -10%; right: -6%; animation-delay: -6s; }
+      .blob--3 { background: #8b5cf6; top: 38%; left: 55%; animation-delay: -12s; opacity: 0.35; }
+      @keyframes flutuar {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(4%, 6%) scale(1.12); }
+      }
+      .topo {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 75%, transparent);
+        border-bottom: 1px solid var(--borda);
+      }
+      .topo__interno {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+      .brand__logo {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        color: #fff;
+        background: var(--grad);
+        box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+      }
+      .brand__text { font-family: var(--fonte-titulo); font-size: 1.05rem; }
+      .icone-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        color: var(--texto);
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform var(--transicao), background var(--transicao);
+      }
+      .icone-btn:hover { transform: scale(1.08); background: var(--superficie-forte); }
+      .tabs {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 12px 12px;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab {
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        color: var(--texto-suave);
+        font-family: var(--fonte-texto);
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all var(--transicao);
+      }
+      .tab__emoji { font-size: 0.95rem; }
+      .tab:hover { color: var(--texto); border-color: var(--acento); }
+      .tab[aria-selected="true"] {
+        color: #fff;
+        background: var(--grad);
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+      }
+      .conteudo {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 28px 16px 60px;
+      }
+      .secao { animation: surgir 0.45s ease both; }
+      @keyframes surgir {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .titulo-secao { font-size: 1.35rem; margin: 8px 0 18px; }
+      .hero { text-align: center; padding: 26px 6px 34px; }
+      .hero__tag {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--grad-suave);
+        border: 1px solid var(--borda);
+        color: var(--acento);
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .hero__titulo {
+        font-size: clamp(2rem, 8vw, 3.4rem);
+        font-weight: 800;
+        margin: 16px auto 10px;
+        max-width: 16ch;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero__subtitulo {
+        font-weight: 600;
+        color: var(--acento);
+        margin: 0 0 14px;
+        letter-spacing: 0.02em;
+      }
+      .hero__intro {
+        max-width: 56ch;
+        margin: 0 auto 26px;
+        color: var(--texto-suave);
+        font-size: 1.02rem;
+      }
+      .hero__acoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-family: var(--fonte-texto);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform var(--transicao), box-shadow var(--transicao), background var(--transicao);
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn:disabled { opacity: 0.7; cursor: default; transform: none; }
+      .btn--primario {
+        color: #fff;
+        background: var(--grad);
+        box-shadow: 0 8px 22px rgba(99, 102, 241, 0.4);
+      }
+      .btn--ghost {
+        background: var(--superficie);
+        border-color: var(--borda);
+        color: var(--texto);
+      }
+      .btn--ghost:hover { border-color: var(--acento); }
+      .grid-grupos { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      .card-grupo {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
+        padding: 22px 20px 20px;
+        border-radius: var(--raio);
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        color: var(--texto);
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
+      }
+      .card-grupo::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: var(--grad);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--transicao);
+      }
+      .card-grupo:hover {
+        transform: translateY(-4px);
+        border-color: var(--acento);
+        box-shadow: var(--sombra);
+      }
+      .card-grupo:hover::before { transform: scaleX(1); }
+      .card-grupo__badge {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        font-family: var(--fonte-titulo);
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--acento);
+        background: var(--grad-suave);
+        border: 1px solid var(--borda);
+      }
+      .card-grupo__emoji { font-size: 1.8rem; }
+      .card-grupo__nome {
+        font-family: var(--fonte-titulo);
+        font-weight: 700;
+        color: var(--texto-suave);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .card-grupo__subtema { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.15rem; }
+      .card-grupo__resumo { color: var(--texto-suave); font-size: 0.95rem; margin-top: 2px; }
+      .card-grupo__cta { margin-top: 12px; font-weight: 600; color: var(--acento); font-size: 0.9rem; }
+      .secao__cabecalho { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+      .secao__numero {
+        flex: 0 0 auto;
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        font-family: var(--fonte-titulo);
+        font-weight: 800;
+        font-size: 1.7rem;
+        color: #fff;
+        background: var(--grad);
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+      }
+      .secao__rotulo {
+        margin: 0;
+        color: var(--texto-suave);
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .secao__titulo { font-size: clamp(1.3rem, 5vw, 1.8rem); }
+      .bloco {
+        padding: 20px;
+        border-radius: var(--raio);
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        margin-bottom: 14px;
+      }
+      .bloco__titulo { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: 10px; }
+      .bloco__texto { margin: 0; color: var(--texto-suave); }
+      .bloco__texto.destaque {
+        color: var(--texto);
+        font-family: var(--fonte-titulo);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+      .lista { margin: 12px 0 0; padding-left: 0; list-style: none; }
+      .lista li {
+        position: relative;
+        padding: 7px 0 7px 28px;
+        color: var(--texto-suave);
+        border-top: 1px solid var(--borda);
+      }
+      .lista li:first-child { border-top: none; }
+      .lista li::before { content: "✦"; position: absolute; left: 4px; color: var(--acento); }
+      .subtabs__nav {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        margin-bottom: 16px;
+      }
+      .subtab {
+        border: none;
+        background: transparent;
+        color: var(--texto-suave);
+        font-family: var(--fonte-texto);
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 8px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all var(--transicao);
+      }
+      .subtab[aria-selected="true"] { color: #fff; background: var(--grad); }
+      .subpanel { animation: surgir 0.35s ease both; }
+      .vazio {
+        text-align: center;
+        padding: 46px 24px;
+        border-radius: var(--raio);
+        border: 1.5px dashed var(--borda);
+        background: var(--grad-suave);
+      }
+      .vazio__icone { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+      .vazio__titulo { font-size: 1.2rem; margin-bottom: 8px; }
+      .vazio__texto { color: var(--texto-suave); max-width: 42ch; margin: 0 auto; font-size: 0.95rem; }
+      .secao__rodape { margin-top: 18px; }
+      .qr-card {
+        max-width: 460px;
+        margin: 10px auto;
+        text-align: center;
+        padding: 30px 24px;
+        border-radius: var(--raio);
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        box-shadow: var(--sombra);
+      }
+      .qr-card__texto { color: var(--texto-suave); margin: 4px 0 20px; }
+      .qr-card__box {
+        display: inline-block;
+        padding: 14px;
+        border-radius: var(--raio-sm);
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .qr-card__img { display: block; width: 230px; height: 230px; }
+      .qr-aviso {
+        margin: 18px auto 0;
+        max-width: 40ch;
+        font-size: 0.85rem;
+        color: var(--texto-suave);
+        background: var(--grad-suave);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio-sm);
+        padding: 10px 14px;
+      }
+      .qr-card__link {
+        display: block;
+        margin: 18px 0 20px;
+        color: var(--acento);
+        font-weight: 600;
+        word-break: break-all;
+      }
+      .qr-card__acoes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .rodape {
+        text-align: center;
+        padding: 30px 16px 40px;
+        color: var(--texto-suave);
+        border-top: 1px solid var(--borda);
+        font-size: 0.9rem;
+      }
+      .rodape__sub { margin: 4px 0 0; opacity: 0.7; font-size: 0.85rem; }
+      @media (min-width: 640px) { .grid-grupos { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 900px) { .grid-grupos { grid-template-columns: 1fr 1fr 1fr; } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Fundo animado decorativo -->
+    <div class="fundo" aria-hidden="true">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+    </div>
+
+    <!-- ====================== CABEÇALHO ====================== -->
+    <header class="topo">
+      <div class="topo__interno">
+        <a class="brand" href="#inicio" data-alvo="inicio">
+          <span class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"
+                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <span class="brand__text" id="brand-text">IA no Trabalho</span>
+        </a>
+        <button id="toggle-tema" class="icone-btn" type="button" aria-label="Alternar tema">☀️</button>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Navegação por seções"></nav>
+    </header>
+
+    <!-- ====================== CONTEÚDO ====================== -->
+    <main class="conteudo">
+      <!-- ----- INÍCIO ----- -->
+      <section class="secao" id="sec-inicio" data-sec="inicio">
+        <div class="hero">
+          <span class="hero__tag">Feira Cultural 2026</span>
+          <h1 class="hero__titulo" id="hero-titulo">Inteligência Artificial no Trabalho</h1>
+          <p class="hero__subtitulo" id="hero-subtitulo"></p>
+          <p class="hero__intro" id="hero-intro"></p>
+          <div class="hero__acoes">
+            <button class="btn btn--primario" data-alvo="grupo-1">Explorar os grupos</button>
+            <button class="btn btn--ghost" data-alvo="qrcode">📱 Compartilhar (QR)</button>
+          </div>
+        </div>
+
+        <h2 class="titulo-secao">Os 5 grupos</h2>
+        <div class="grid-grupos" id="grid-grupos"></div>
+      </section>
+
+      <!-- ----- SEÇÕES DOS GRUPOS (geradas pelo JavaScript) ----- -->
+      <div id="secoes-grupos"></div>
+
+      <!-- ----- QR CODE ----- -->
+      <section class="secao" id="sec-qrcode" data-sec="qrcode" hidden>
+        <div class="qr-card">
+          <h2 class="titulo-secao">Acesse pelo celular</h2>
+          <p class="qr-card__texto">Aponte a câmera para o QR Code e abra o site da feira.</p>
+          <div class="qr-card__box">
+            <img id="qr-img" class="qr-card__img" width="260" height="260" alt="QR Code" />
+          </div>
+          <p id="qr-aviso" class="qr-aviso" hidden>
+            ⚠️ Este QR Code usa um <strong>link de exemplo</strong>. Depois de publicar o site,
+            atualize o endereço na seção <code>DADOS</code> deste arquivo (variável <code>SITE_URL</code>).
+          </p>
+          <a id="qr-link" class="qr-card__link" href="#" target="_blank" rel="noopener"></a>
+          <div class="qr-card__acoes">
+            <button id="qr-copiar" class="btn btn--primario" type="button">Copiar link</button>
+            <a id="qr-baixar" class="btn btn--ghost" download="qrcode-feira-ia.png" target="_blank" rel="noopener">Baixar QR Code</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================== RODAPÉ ====================== -->
+    <footer class="rodape">
+      <p>Feira Cultural • 1º Ano do Ensino Médio • <span id="ano"></span></p>
+      <p class="rodape__sub">Tema: IA no Mercado de Trabalho</p>
+    </footer>
+
+    <!-- ===================================================================
+         DADOS — ✏️ EDITE AQUI (é a única parte que você precisa mexer)
+         Troque os textos entre aspas e salve. Tudo o que aparece no site
+         (textos dos grupos, subtemas, produções e o link do QR) está aqui.
+         =================================================================== -->
+    <script>
+      /* LINK DO SITE PARA O QR CODE ------------------------------------------
+         Depois de publicar o site, cole o endereço real aqui.
+         Enquanto estiver assim, o QR Code mostra um aviso de "link de exemplo". */
+      const SITE_URL = "https://exemplo.com/feira-ia"; // <-- TROQUE pelo link real
+
+      /* INFORMAÇÕES GERAIS DA FEIRA ----------------------------------------- */
+      const INFO = {
+        tituloCurto: "IA no Trabalho",
+        tituloHero: "Inteligência Artificial no Trabalho",
+        subtitulo: "Feira Cultural • 1º Ano do Ensino Médio",
+        introducao:
+          "Como a Inteligência Artificial está transformando o mercado de trabalho? " +
+          "Cinco grupos de alunos investigaram profissões, oportunidades e desafios " +
+          "dessa nova era. Explore os projetos abaixo.",
+      };
+
+      /* OS 5 GRUPOS ----------------------------------------------------------
+         Para cada grupo edite: subtema, resumo, descricao, producoes e emoji.
+         temProfissoes: true cria a aba extra "Profissões" (Grupos 3 e 5).
+         Não mude o "id" dos grupos.                                           */
+      const GRUPOS = [
+        {
+          id: 1,
+          nome: "Grupo 1",
+          emoji: "⚙️",
+          subtema: "IA e a Automação de Tarefas",
+          resumo: "Como a IA assume tarefas repetitivas e muda a rotina do trabalho.",
+          descricao:
+            "O grupo investigou de que forma a Inteligência Artificial automatiza " +
+            "atividades repetitivas e libera os profissionais para tarefas mais " +
+            "criativas. (Edite este texto com o que o grupo realmente produziu.)",
+          producoes: [
+            "Exemplos de tarefas que já são automatizadas no dia a dia",
+            "Comparação entre o trabalho 'antes' e 'depois' da IA",
+            "Cartazes / apresentação sobre automação",
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 2,
+          nome: "Grupo 2",
+          emoji: "🚀",
+          subtema: "Novas Profissões da Era da IA",
+          resumo: "Empregos que surgem por causa da Inteligência Artificial.",
+          descricao:
+            "O grupo pesquisou profissões que estão nascendo com o avanço da IA, " +
+            "como engenheiro de prompts e especialista em dados. " +
+            "(Edite este texto com o que o grupo realmente produziu.)",
+          producoes: [
+            "Lista de profissões emergentes e o que cada uma faz",
+            "Habilidades necessárias para essas novas carreiras",
+            "Mural / infográfico das profissões do futuro",
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 3,
+          nome: "Grupo 3",
+          emoji: "🔄",
+          subtema: "Profissões em Transformação",
+          resumo: "Áreas que mais mudam com a chegada da IA.",
+          descricao:
+            "O grupo analisou profissões que não desaparecem, mas se transformam ao " +
+            "incorporar ferramentas de IA no dia a dia. " +
+            "(Edite este texto com o que o grupo realmente produziu.)",
+          producoes: [
+            "Profissões que estão se reinventando com a IA",
+            "O que muda na rotina desses profissionais",
+            "Entrevistas / pesquisa de campo (se houver)",
+          ],
+          temProfissoes: true, // <-- aba extra "Profissões"
+        },
+        {
+          id: 4,
+          nome: "Grupo 4",
+          emoji: "⚖️",
+          subtema: "Ética e Responsabilidade no Uso da IA",
+          resumo: "Privacidade, vieses e decisões justas no mundo do trabalho.",
+          descricao:
+            "O grupo discutiu os cuidados éticos no uso da IA no trabalho: " +
+            "privacidade de dados, vieses e responsabilidade nas decisões. " +
+            "(Edite este texto com o que o grupo realmente produziu.)",
+          producoes: [
+            "Principais dilemas éticos da IA no trabalho",
+            "Boas práticas para o uso responsável da tecnologia",
+            "Debate / dinâmica com o público da feira",
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 5,
+          nome: "Grupo 5",
+          emoji: "🏢",
+          subtema: "IA no Dia a Dia das Empresas",
+          resumo: "Ferramentas de IA já usadas no mercado de trabalho.",
+          descricao:
+            "O grupo mapeou ferramentas de Inteligência Artificial já utilizadas por " +
+            "empresas e como elas aumentam a produtividade. " +
+            "(Edite este texto com o que o grupo realmente produziu.)",
+          producoes: [
+            "Ferramentas de IA usadas em empresas reais",
+            "Setores que mais utilizam essas tecnologias",
+            "Demonstração / exemplos práticos",
+          ],
+          temProfissoes: true, // <-- aba extra "Profissões"
+        },
+      ];
+    </script>
+
+    <!-- ===================================================================
+         FUNCIONAMENTO (embutido) — você normalmente não precisa mexer aqui.
+         =================================================================== -->
+    <script>
+      (function () {
+        "use strict";
+
+        const $ = (sel, ctx = document) => ctx.querySelector(sel);
+        const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function preencherInfo() {
+          $("#brand-text").textContent = INFO.tituloCurto;
+          $("#hero-titulo").textContent = INFO.tituloHero;
+          $("#hero-subtitulo").textContent = INFO.subtitulo;
+          $("#hero-intro").textContent = INFO.introducao;
+          $("#ano").textContent = new Date().getFullYear();
+        }
+
+        function montarNav() {
+          const nav = $("#tabs");
+          const abas = [{ alvo: "inicio", rotulo: "Início", emoji: "🏠" }]
+            .concat(
+              GRUPOS.map((g) => ({ alvo: "grupo-" + g.id, rotulo: g.nome, emoji: g.emoji }))
+            )
+            .concat([{ alvo: "qrcode", rotulo: "QR Code", emoji: "📱" }]);
+
+          nav.innerHTML = abas
+            .map(
+              (a) => `
+              <button class="tab" role="tab" data-alvo="${a.alvo}"
+                      aria-controls="sec-${a.alvo}" aria-selected="false">
+                <span class="tab__emoji" aria-hidden="true">${a.emoji}</span>${escapeHtml(a.rotulo)}
+              </button>`
+            )
+            .join("");
+
+          $$(".tab", nav).forEach((btn) => {
+            btn.addEventListener("click", () => irPara(btn.dataset.alvo));
+          });
+        }
+
+        function montarHome() {
+          const grid = $("#grid-grupos");
+          grid.innerHTML = GRUPOS.map(
+            (g) => `
+            <button class="card-grupo" data-alvo="grupo-${g.id}">
+              <span class="card-grupo__badge">${g.id}</span>
+              <span class="card-grupo__emoji" aria-hidden="true">${g.emoji}</span>
+              <span class="card-grupo__nome">${escapeHtml(g.nome)}</span>
+              <span class="card-grupo__subtema">${escapeHtml(g.subtema)}</span>
+              <span class="card-grupo__resumo">${escapeHtml(g.resumo)}</span>
+              <span class="card-grupo__cta">Ver projeto →</span>
+            </button>`
+          ).join("");
+
+          $$(".card-grupo", grid).forEach((c) =>
+            c.addEventListener("click", () => irPara(c.dataset.alvo))
+          );
+        }
+
+        function montarGrupos() {
+          const wrap = $("#secoes-grupos");
+          wrap.innerHTML = GRUPOS.map((g) => secaoGrupoHTML(g)).join("");
+
+          $$(".subtab").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const painel = btn.closest(".subtabs");
+              $$(".subtab", painel).forEach((b) => b.setAttribute("aria-selected", "false"));
+              $$(".subpanel", painel).forEach((p) => (p.hidden = true));
+              btn.setAttribute("aria-selected", "true");
+              $("#" + btn.dataset.painel, painel).hidden = false;
+            });
+          });
+        }
+
+        function listaProducoes(itens) {
+          return (
+            '<ul class="lista">' +
+            itens.map((i) => `<li>${escapeHtml(i)}</li>`).join("") +
+            "</ul>"
+          );
+        }
+
+        function conteudoVisaoGeral(g) {
+          return `
+            <div class="bloco">
+              <h3 class="bloco__titulo"><span aria-hidden="true">🎯</span> Subtema</h3>
+              <p class="bloco__texto destaque">${escapeHtml(g.subtema)}</p>
+            </div>
+            <div class="bloco">
+              <h3 class="bloco__titulo"><span aria-hidden="true">🛠️</span> O que produzimos</h3>
+              <p class="bloco__texto">${escapeHtml(g.descricao)}</p>
+              ${listaProducoes(g.producoes)}
+            </div>`;
+        }
+
+        function painelProfissoesVazio() {
+          return `
+            <div class="vazio">
+              <span class="vazio__icone" aria-hidden="true">🧩</span>
+              <h3 class="vazio__titulo">Profissões — em breve</h3>
+              <p class="vazio__texto">
+                Esta aba está pronta para receber o conteúdo sobre profissões.
+                Adicione as informações na seção <code>DADOS</code> deste arquivo quando estiverem prontas.
+              </p>
+            </div>`;
+        }
+
+        function secaoGrupoHTML(g) {
+          let corpo;
+          if (g.temProfissoes) {
+            corpo = `
+              <div class="subtabs">
+                <div class="subtabs__nav" role="tablist">
+                  <button class="subtab" data-painel="vg-${g.id}" role="tab" aria-selected="true">Visão Geral</button>
+                  <button class="subtab" data-painel="prof-${g.id}" role="tab" aria-selected="false">Profissões</button>
+                </div>
+                <div class="subpanel" id="vg-${g.id}">${conteudoVisaoGeral(g)}</div>
+                <div class="subpanel" id="prof-${g.id}" hidden>${painelProfissoesVazio()}</div>
+              </div>`;
+          } else {
+            corpo = conteudoVisaoGeral(g);
+          }
+
+          return `
+            <section class="secao" id="sec-grupo-${g.id}" data-sec="grupo-${g.id}" hidden>
+              <header class="secao__cabecalho">
+                <span class="secao__numero">${g.id}</span>
+                <div>
+                  <p class="secao__rotulo">${g.emoji} ${escapeHtml(g.nome)}</p>
+                  <h2 class="secao__titulo">${escapeHtml(g.subtema)}</h2>
+                </div>
+              </header>
+              ${corpo}
+              <div class="secao__rodape">
+                <button class="btn btn--ghost" data-alvo="inicio">← Voltar ao início</button>
+              </div>
+            </section>`;
+        }
+
+        function montarQR() {
+          const ehExemplo = SITE_URL.includes("exemplo.com");
+          const url = encodeURIComponent(SITE_URL);
+          const imgSrc = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=" + url;
+          const imgDownload = "https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=20&data=" + url;
+
+          $("#qr-img").src = imgSrc;
+          $("#qr-img").alt = "QR Code para " + SITE_URL;
+          $("#qr-link").textContent = SITE_URL;
+          $("#qr-link").href = SITE_URL;
+          $("#qr-baixar").href = imgDownload;
+
+          if (ehExemplo) $("#qr-aviso").hidden = false;
+
+          $("#qr-copiar").addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(SITE_URL);
+              flash($("#qr-copiar"), "Copiado! ✓");
+            } catch (e) {
+              flash($("#qr-copiar"), "Copie manualmente");
+            }
+          });
+        }
+
+        function flash(btn, txt) {
+          const original = btn.textContent;
+          btn.textContent = txt;
+          btn.disabled = true;
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.disabled = false;
+          }, 1600);
+        }
+
+        function irPara(alvo) {
+          $$(".secao").forEach((s) => (s.hidden = s.dataset.sec !== alvo));
+          $$(".tab").forEach((t) =>
+            t.setAttribute("aria-selected", String(t.dataset.alvo === alvo))
+          );
+          const ativa = $(`.tab[data-alvo="${alvo}"]`);
+          if (ativa)
+            ativa.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+          if (history.replaceState) history.replaceState(null, "", "#" + alvo);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function ligarBotoesNavegacao() {
+          document.addEventListener("click", (ev) => {
+            const btn = ev.target.closest("[data-alvo]");
+            if (btn && !btn.classList.contains("tab") && !btn.classList.contains("card-grupo")) {
+              irPara(btn.dataset.alvo);
+            }
+          });
+        }
+
+        function ligarTema() {
+          const KEY = "tema-feira-ia";
+          const btn = $("#toggle-tema");
+          let salvo = null;
+          try { salvo = localStorage.getItem(KEY); } catch (e) {}
+          if (salvo) document.documentElement.setAttribute("data-tema", salvo);
+          atualizarIconeTema();
+
+          btn.addEventListener("click", () => {
+            const atual =
+              document.documentElement.getAttribute("data-tema") === "claro" ? "escuro" : "claro";
+            document.documentElement.setAttribute("data-tema", atual);
+            try { localStorage.setItem(KEY, atual); } catch (e) {}
+            atualizarIconeTema();
+          });
+
+          function atualizarIconeTema() {
+            const claro = document.documentElement.getAttribute("data-tema") === "claro";
+            btn.textContent = claro ? "🌙" : "☀️";
+            btn.setAttribute("aria-label", claro ? "Ativar tema escuro" : "Ativar tema claro");
+          }
+        }
+
+        function init() {
+          preencherInfo();
+          montarNav();
+          montarHome();
+          montarGrupos();
+          montarQR();
+          ligarBotoesNavegacao();
+          ligarTema();
+
+          const inicial = (location.hash || "#inicio").replace("#", "");
+          const existe =
+            inicial === "inicio" ||
+            inicial === "qrcode" ||
+            GRUPOS.some((g) => "grupo-" + g.id === inicial);
+          irPara(existe ? inicial : "inicio");
+        }
+
+        document.addEventListener("DOMContentLoaded", init);
+      })();
+    </script>
+  </body>
+</html>
