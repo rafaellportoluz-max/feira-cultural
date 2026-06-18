@@ -437,6 +437,88 @@
         font-size: 0.9rem;
       }
       .rodape__sub { margin: 4px 0 0; opacity: 0.7; font-size: 0.85rem; }
+      /* ===== Profissões (Grupo 5): pontos positivos com resumo escondido ===== */
+      .prof-intro {
+        margin: 0 0 16px;
+        color: var(--texto-suave);
+        font-size: 0.98rem;
+      }
+      .profcard {
+        padding: 16px 18px 6px;
+        border-radius: var(--raio);
+        border: 1px solid var(--borda);
+        background: var(--superficie);
+        margin-bottom: 14px;
+        transition: border-color var(--transicao);
+      }
+      .profcard:hover { border-color: var(--acento); }
+      .profcard__cabecalho {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--fonte-titulo);
+        font-weight: 700;
+        font-size: 1.12rem;
+        margin-bottom: 4px;
+      }
+      .profcard__emoji { font-size: 1.45rem; }
+      .ponto { border-top: 1px solid var(--borda); }
+      .ponto:first-of-type { border-top: none; }
+      .ponto__botao {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 2px;
+        background: transparent;
+        border: none;
+        color: var(--texto);
+        cursor: pointer;
+        font-family: var(--fonte-texto);
+        font-weight: 600;
+        font-size: 0.98rem;
+        text-align: left;
+        transition: color var(--transicao);
+      }
+      .ponto__botao:hover { color: var(--acento); }
+      .ponto__seta {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        color: var(--acento);
+        background: var(--grad-suave);
+        border: 1px solid var(--borda);
+        transition: transform var(--transicao);
+      }
+      .ponto__botao[aria-expanded="true"] .ponto__seta { transform: rotate(90deg); }
+      .ponto__titulo { flex: 1; }
+      .ponto__resumo {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .ponto__resumo-interno {
+        padding: 2px 6px 16px 36px;
+        color: var(--texto-suave);
+        font-size: 0.95rem;
+        border-left: 2px solid var(--grad-suave);
+      }
+      .palavra {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(9px);
+      }
+      .palavra.animar {
+        animation: surgirPalavra 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      @keyframes surgirPalavra {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       @media (min-width: 640px) { .grid-grupos { grid-template-columns: 1fr 1fr; } }
       @media (min-width: 900px) { .grid-grupos { grid-template-columns: 1fr 1fr 1fr; } }
       @media (prefers-reduced-motion: reduce) {
@@ -446,6 +528,7 @@
           transition-duration: 0.001ms !important;
           scroll-behavior: auto !important;
         }
+        .palavra { opacity: 1 !important; transform: none !important; }
       }
     </style>
   </head>
@@ -635,6 +718,141 @@
             "Demonstração / exemplos práticos",
           ],
           temProfissoes: true, // <-- aba extra "Profissões"
+          /* PROFISSÕES — cada profissão tem pontos positivos do uso da IA.
+             Cada ponto traz um mini resumo escondido (abre na setinha, com
+             as palavras surgindo uma a uma). */
+          profIntro:
+            "O auxílio da IA no trabalho aparece em várias profissões. " +
+            "Toque na setinha de cada ponto positivo para abrir um mini resumo " +
+            "de como a Inteligência Artificial ajuda aquela área.",
+          profissoes: [
+            {
+              nome: "Médico",
+              emoji: "🩺",
+              pontos: [
+                {
+                  titulo: "Análise de dados",
+                  resumo:
+                    "A IA processa milhares de exames e prontuários em segundos e encontra padrões que ajudam o médico a entender melhor cada paciente.",
+                },
+                {
+                  titulo: "Diagnóstico precoce",
+                  resumo:
+                    "Comparando sintomas e imagens com grandes bases de dados, a IA aponta sinais de doenças logo no início, quando o tratamento é mais eficaz.",
+                },
+                {
+                  titulo: "Triagem de pacientes",
+                  resumo:
+                    "Algoritmos organizam quem precisa de atendimento com mais urgência, agilizando o pronto-socorro e economizando tempo precioso.",
+                },
+              ],
+            },
+            {
+              nome: "Jornalismo",
+              emoji: "📰",
+              pontos: [
+                {
+                  titulo: "Checagem de fatos",
+                  resumo:
+                    "Ferramentas de IA cruzam informações com fontes confiáveis na hora, ajudando a combater notícias falsas antes da publicação.",
+                },
+                {
+                  titulo: "Transcrição de entrevistas",
+                  resumo:
+                    "A IA converte horas de áudio em texto automaticamente, liberando o jornalista para focar na apuração e na escrita.",
+                },
+                {
+                  titulo: "Monitoramento de tecnologias",
+                  resumo:
+                    "Sistemas inteligentes acompanham tendências e novidades em tempo real, mantendo a redação sempre à frente das notícias.",
+                },
+              ],
+            },
+            {
+              nome: "Cientista",
+              emoji: "🔬",
+              pontos: [
+                {
+                  titulo: "Análise de novas pesquisas",
+                  resumo:
+                    "A IA lê e resume milhares de artigos científicos rapidamente, ajudando o cientista a se manter atualizado sem se perder no volume de dados.",
+                },
+                {
+                  titulo: "Aumento no número de descobertas",
+                  resumo:
+                    "Testando hipóteses e simulando experimentos de forma virtual, a IA acelera o ritmo das descobertas científicas.",
+                },
+                {
+                  titulo: "Maior precisão na análise",
+                  resumo:
+                    "Modelos inteligentes reduzem erros humanos e detectam detalhes mínimos, tornando os resultados mais confiáveis.",
+                },
+              ],
+            },
+            {
+              nome: "Arquitetura",
+              emoji: "📐",
+              pontos: [
+                {
+                  titulo: "Design de projetos em menos tempo",
+                  resumo:
+                    "Com a IA é possível gerar e ajustar plantas e modelos 3D rapidamente, encurtando etapas que antes levavam dias.",
+                },
+                {
+                  titulo: "Cálculos mais precisos",
+                  resumo:
+                    "A IA calcula estruturas, materiais e cargas com exatidão, reduzindo riscos e desperdícios na obra.",
+                },
+                {
+                  titulo: "Eficiência",
+                  resumo:
+                    "Automatizando tarefas repetitivas, a IA deixa o arquiteto livre para focar na criatividade e na experiência do cliente.",
+                },
+                {
+                  titulo: "Inspirações e ideias",
+                  resumo:
+                    "Gerando variações de estilos e referências visuais, a IA amplia o repertório criativo de cada projeto.",
+                },
+              ],
+            },
+            {
+              nome: "Marketing",
+              emoji: "📣",
+              pontos: [
+                {
+                  titulo: "Ideias inovadoras",
+                  resumo:
+                    "A IA sugere conceitos e abordagens originais a partir de tendências, dando um ponto de partida criativo para as campanhas.",
+                },
+                {
+                  titulo: "Auxílio na elaboração dos projetos",
+                  resumo:
+                    "De textos a imagens, a IA ajuda a montar peças e materiais com rapidez, agilizando todo o processo de criação.",
+                },
+                {
+                  titulo: "Referências que estão em alta",
+                  resumo:
+                    "Analisando redes sociais e o comportamento do público, a IA mostra o que está em tendência para criar conteúdo relevante.",
+                },
+              ],
+            },
+            {
+              nome: "Professor",
+              emoji: "👩‍🏫",
+              pontos: [
+                {
+                  titulo: "Seleção e organização de informações",
+                  resumo:
+                    "A IA reúne e organiza conteúdos de várias fontes, ajudando o professor a montar aulas claras e bem estruturadas.",
+                },
+                {
+                  titulo: "Elaboração de exercícios",
+                  resumo:
+                    "Com poucos comandos, a IA cria questões e atividades personalizadas para o nível da turma, economizando tempo de preparação.",
+                },
+              ],
+            },
+          ],
         },
       ];
     </script>
@@ -720,6 +938,37 @@
               $("#" + btn.dataset.painel, painel).hidden = false;
             });
           });
+
+          ligarPontos();
+        }
+
+        /* Abre/fecha cada mini resumo na setinha e dispara a animação das
+           palavras surgindo uma a uma. */
+        function ligarPontos() {
+          $$(".ponto__botao").forEach((btn) => {
+            const resumo = btn.nextElementSibling; // .ponto__resumo
+            btn.addEventListener("click", () => {
+              const aberto = btn.getAttribute("aria-expanded") === "true";
+              if (aberto) {
+                btn.setAttribute("aria-expanded", "false");
+                resumo.style.maxHeight = "0px";
+              } else {
+                btn.setAttribute("aria-expanded", "true");
+                animarPalavras(resumo);
+                resumo.style.maxHeight = resumo.scrollHeight + "px";
+              }
+            });
+          });
+        }
+
+        function animarPalavras(resumo) {
+          $$(".palavra", resumo).forEach((palavra, i) => {
+            palavra.classList.remove("animar");
+            palavra.style.animationDelay = (i * 0.04).toFixed(2) + "s";
+            // força o reflow para a animação reiniciar a cada abertura
+            void palavra.offsetWidth;
+            palavra.classList.add("animar");
+          });
         }
 
         function listaProducoes(itens) {
@@ -755,6 +1004,48 @@
             </div>`;
         }
 
+        /* Quebra o texto em palavras, cada uma num <span> que será animado
+           (surgindo uma a uma) quando o mini resumo for aberto. */
+        function palavrasHTML(texto) {
+          return escapeHtml(texto)
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((p) => `<span class="palavra">${p}</span>`)
+            .join(" ");
+        }
+
+        function painelProfissoes(g) {
+          if (!g.profissoes || !g.profissoes.length) return painelProfissoesVazio();
+          const intro = g.profIntro
+            ? `<p class="prof-intro">${escapeHtml(g.profIntro)}</p>`
+            : "";
+          const cards = g.profissoes
+            .map(
+              (p) => `
+              <div class="profcard">
+                <div class="profcard__cabecalho">
+                  <span class="profcard__emoji" aria-hidden="true">${p.emoji}</span>${escapeHtml(p.nome)}
+                </div>
+                ${p.pontos
+                  .map(
+                    (pt) => `
+                  <div class="ponto">
+                    <button class="ponto__botao" type="button" aria-expanded="false">
+                      <span class="ponto__seta" aria-hidden="true">▶</span>
+                      <span class="ponto__titulo">${escapeHtml(pt.titulo)}</span>
+                    </button>
+                    <div class="ponto__resumo">
+                      <div class="ponto__resumo-interno">${palavrasHTML(pt.resumo)}</div>
+                    </div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>`
+            )
+            .join("");
+          return intro + cards;
+        }
+
         function secaoGrupoHTML(g) {
           let corpo;
           if (g.temProfissoes) {
@@ -765,7 +1056,7 @@
                   <button class="subtab" data-painel="prof-${g.id}" role="tab" aria-selected="false">Profissões</button>
                 </div>
                 <div class="subpanel" id="vg-${g.id}">${conteudoVisaoGeral(g)}</div>
-                <div class="subpanel" id="prof-${g.id}" hidden>${painelProfissoesVazio()}</div>
+                <div class="subpanel" id="prof-${g.id}" hidden>${painelProfissoes(g)}</div>
               </div>`;
           } else {
             corpo = conteudoVisaoGeral(g);
