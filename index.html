@@ -519,6 +519,70 @@
         from { opacity: 0; transform: translateY(9px); }
         to { opacity: 1; transform: translateY(0); }
       }
+      /* ===== Slide de fotos (Grupo 4) ===== */
+      .slideshow {
+        position: relative;
+        margin-top: 12px;
+        border-radius: var(--raio-sm);
+        overflow: hidden;
+        border: 1px solid var(--borda);
+        background: #05070f;
+      }
+      .slideshow__palco { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+      .slide {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+        pointer-events: none;
+      }
+      .slide--ativo { opacity: 1; pointer-events: auto; }
+      .slide__img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .slideshow__seta {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--borda);
+        background: color-mix(in srgb, #05070f 55%, transparent);
+        color: #fff;
+        font-size: 1.6rem;
+        line-height: 1;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        transition: background var(--transicao), transform var(--transicao);
+      }
+      .slideshow__seta:hover { background: var(--grad); transform: translateY(-50%) scale(1.06); }
+      .slideshow__seta--ant { left: 10px; }
+      .slideshow__seta--prox { right: 10px; }
+      .slideshow__contador {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(6px);
+      }
+      .slideshow__dots { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+      .slideshow__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid var(--borda);
+        background: var(--superficie-forte);
+        cursor: pointer;
+        padding: 0;
+        transition: background var(--transicao), transform var(--transicao);
+      }
+      .slideshow__dot--ativo { background: var(--grad); transform: scale(1.25); }
+      /* ===== Cartão do quiz (Grupo 5) ===== */
+      .quizcard__btn { margin-top: 16px; }
       @media (min-width: 640px) { .grid-grupos { grid-template-columns: 1fr 1fr; } }
       @media (min-width: 900px) { .grid-grupos { grid-template-columns: 1fr 1fr 1fr; } }
       @media (prefers-reduced-motion: reduce) {
@@ -631,91 +695,26 @@
 
       /* OS 5 GRUPOS ----------------------------------------------------------
          Para cada grupo edite: subtema, resumo, descricao, producoes e emoji.
-         temProfissoes: true cria a aba extra "Profissões" (Grupos 3 e 5).
+         temProfissoes: true cria a aba extra "Profissões" (Grupo 1).
          Não mude o "id" dos grupos.                                           */
       const GRUPOS = [
         {
           id: 1,
           nome: "Grupo 1",
-          emoji: "⚙️",
-          subtema: "IA e a Automação de Tarefas",
-          resumo: "Como a IA assume tarefas repetitivas e muda a rotina do trabalho.",
-          descricao:
-            "O grupo investigou de que forma a Inteligência Artificial automatiza " +
-            "atividades repetitivas e libera os profissionais para tarefas mais " +
-            "criativas. (Edite este texto com o que o grupo realmente produziu.)",
-          producoes: [
-            "Exemplos de tarefas que já são automatizadas no dia a dia",
-            "Comparação entre o trabalho 'antes' e 'depois' da IA",
-            "Cartazes / apresentação sobre automação",
-          ],
-          temProfissoes: false,
-        },
-        {
-          id: 2,
-          nome: "Grupo 2",
-          emoji: "🚀",
-          subtema: "Novas Profissões da Era da IA",
-          resumo: "Empregos que surgem por causa da Inteligência Artificial.",
-          descricao:
-            "O grupo pesquisou profissões que estão nascendo com o avanço da IA, " +
-            "como engenheiro de prompts e especialista em dados. " +
-            "(Edite este texto com o que o grupo realmente produziu.)",
-          producoes: [
-            "Lista de profissões emergentes e o que cada uma faz",
-            "Habilidades necessárias para essas novas carreiras",
-            "Mural / infográfico das profissões do futuro",
-          ],
-          temProfissoes: false,
-        },
-        {
-          id: 3,
-          nome: "Grupo 3",
-          emoji: "🔄",
-          subtema: "Profissões em Transformação",
-          resumo: "Áreas que mais mudam com a chegada da IA.",
-          descricao:
-            "O grupo analisou profissões que não desaparecem, mas se transformam ao " +
-            "incorporar ferramentas de IA no dia a dia. " +
-            "(Edite este texto com o que o grupo realmente produziu.)",
-          producoes: [
-            "Profissões que estão se reinventando com a IA",
-            "O que muda na rotina desses profissionais",
-            "Entrevistas / pesquisa de campo (se houver)",
-          ],
-          temProfissoes: true, // <-- aba extra "Profissões"
-        },
-        {
-          id: 4,
-          nome: "Grupo 4",
-          emoji: "⚖️",
-          subtema: "Ética e Responsabilidade no Uso da IA",
-          resumo: "Privacidade, vieses e decisões justas no mundo do trabalho.",
-          descricao:
-            "O grupo discutiu os cuidados éticos no uso da IA no trabalho: " +
-            "privacidade de dados, vieses e responsabilidade nas decisões. " +
-            "(Edite este texto com o que o grupo realmente produziu.)",
-          producoes: [
-            "Principais dilemas éticos da IA no trabalho",
-            "Boas práticas para o uso responsável da tecnologia",
-            "Debate / dinâmica com o público da feira",
-          ],
-          temProfissoes: false,
-        },
-        {
-          id: 5,
-          nome: "Grupo 5",
           emoji: "🏢",
           subtema: "IA no Dia a Dia das Empresas",
-          resumo: "Ferramentas de IA já usadas no mercado de trabalho.",
+          resumo: "Como a IA ajuda diferentes profissões no mercado de trabalho.",
           descricao:
-            "O grupo mapeou ferramentas de Inteligência Artificial já utilizadas por " +
-            "empresas e como elas aumentam a produtividade. " +
-            "(Edite este texto com o que o grupo realmente produziu.)",
+            "O grupo mostrou como a Inteligência Artificial já faz parte da rotina de " +
+            "várias profissões, funcionando como uma aliada do trabalho humano. Para cada " +
+            "área — Medicina, Jornalismo, Ciência, Arquitetura, Marketing e Educação — o " +
+            "grupo levantou pontos positivos do uso da IA e explicou, em pequenos resumos, " +
+            "de que forma a tecnologia agiliza tarefas, aumenta a precisão e libera o " +
+            "profissional para o que é mais criativo. Confira tudo na aba “Profissões”.",
           producoes: [
-            "Ferramentas de IA usadas em empresas reais",
-            "Setores que mais utilizam essas tecnologias",
-            "Demonstração / exemplos práticos",
+            "Mapa de profissões que já usam IA no dia a dia",
+            "Pontos positivos da IA em cada área, com mini resumos",
+            "Painel interativo “Profissões” com exemplos práticos",
           ],
           temProfissoes: true, // <-- aba extra "Profissões"
           /* PROFISSÕES — cada profissão tem pontos positivos do uso da IA.
@@ -854,6 +853,99 @@
             },
           ],
         },
+        {
+          id: 2,
+          nome: "Grupo 2",
+          emoji: "🎲",
+          subtema: "Jogo dos Quadrados",
+          resumo: "Um tabuleiro com roleta e cartas de habilidade sobre IA.",
+          descricao:
+            "O grupo criou um Jogo dos Quadrados, um tabuleiro em que os participantes " +
+            "giram uma roleta para se movimentar. Dependendo do resultado, a peça anda " +
+            "para frente, para trás ou para os lados, casa por casa. Ao longo do caminho " +
+            "surgem diversas cartas de habilidade que podem tanto ajudar quanto atrapalhar " +
+            "o jogador — avançando casas, fazendo voltar ou trocando a jogada — deixando a " +
+            "partida imprevisível e divertida.",
+          producoes: [
+            "Tabuleiro de quadrados e a roleta de movimento",
+            "Regras: girar a roleta para andar para frente, para trás e para os lados",
+            "Cartas de habilidade que ajudam ou atrapalham o jogador",
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 3,
+          nome: "Grupo 3",
+          emoji: "🎣",
+          subtema: "Jogo de Pesca das IAs",
+          resumo: "Pesque os itens e descubra curiosidades sobre a IA.",
+          descricao:
+            "O grupo desenvolveu um Jogo de Pesca em que o participante precisa pescar " +
+            "alguns itens escondidos na água. A cada item fisgado, ele “comenta” diversas " +
+            "coisas sobre as Inteligências Artificiais — curiosidades, exemplos de uso e " +
+            "informações interessantes — transformando a brincadeira em uma forma leve e " +
+            "divertida de aprender sobre IA.",
+          producoes: [
+            "Cenário de pesca com os itens a serem fisgados",
+            "Comentários e curiosidades sobre IA a cada item pescado",
+            "Dinâmica interativa para o público da feira aprender brincando",
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 4,
+          nome: "Grupo 4",
+          emoji: "⚖️",
+          subtema: "Ética e Responsabilidade no Uso da IA",
+          resumo: "Privacidade, vieses e decisões justas no mundo do trabalho.",
+          descricao:
+            "O grupo discutiu os cuidados éticos no uso da Inteligência Artificial no " +
+            "trabalho: privacidade dos dados, vieses dos algoritmos e a responsabilidade " +
+            "por decisões automatizadas. Além do debate, o grupo registrou o projeto em " +
+            "fotos, reunidas no slide de imagens abaixo.",
+          producoes: [
+            "Principais dilemas éticos da IA no trabalho",
+            "Boas práticas para o uso responsável da tecnologia",
+            "Registro do projeto no slide de fotos",
+          ],
+          /* FOTOS — slide de imagens do projeto (setas e bolinhas para navegar). */
+          fotos: [
+            { src: "fotos/foto-1.jpeg", legenda: "Foto 1" },
+            { src: "fotos/foto-2.jpeg", legenda: "Foto 2" },
+            { src: "fotos/foto-3.jpeg", legenda: "Foto 3" },
+            { src: "fotos/foto-4.jpeg", legenda: "Foto 4" },
+            { src: "fotos/foto-5.jpeg", legenda: "Foto 5" },
+            { src: "fotos/foto-6.jpeg", legenda: "Foto 6" },
+          ],
+          temProfissoes: false,
+        },
+        {
+          id: 5,
+          nome: "Grupo 5",
+          emoji: "🧠",
+          subtema: "Quiz de IA",
+          resumo: "Um quiz interativo para testar o que você sabe sobre IA.",
+          descricao:
+            "O grupo montou um Quiz de Inteligência Artificial: um jogo de perguntas e " +
+            "respostas em que o público testa, de forma divertida, o quanto sabe sobre IA. " +
+            "A cada pergunta é possível aprender algo novo sobre como a tecnologia funciona " +
+            "e onde ela já está presente. Acesse o quiz pelo botão abaixo.",
+          producoes: [
+            "Perguntas e respostas sobre Inteligência Artificial",
+            "Formato interativo para jogar no celular ou no computador",
+            "Curiosidades sobre IA a cada pergunta respondida",
+          ],
+          /* QUIZ — link externo com uma descrição do que é. */
+          quiz: {
+            url: "https://xd.adobe.com/view/80e091f5-07ce-4691-ac48-da02cf6005e5-d5b3/?fullscreen",
+            titulo: "Quiz de IA",
+            descricao:
+              "Um quiz interativo sobre Inteligência Artificial, feito pelo grupo. " +
+              "Você responde a perguntas sobre o tema e descobre curiosidades enquanto joga. " +
+              "Clique no botão para abrir o quiz em tela cheia.",
+          },
+          temProfissoes: false,
+        },
       ];
     </script>
 
@@ -940,6 +1032,32 @@
           });
 
           ligarPontos();
+          ligarSlideshows();
+        }
+
+        /* Liga as setas e as bolinhas de cada slide de fotos. */
+        function ligarSlideshows() {
+          $$("[data-slideshow]").forEach((ss) => {
+            const bloco = ss.closest(".bloco");
+            const slides = $$(".slide", ss);
+            const dots = $$(".slideshow__dot", bloco);
+            const contador = $("[data-atual]", ss);
+            if (!slides.length) return;
+            let atual = 0;
+            function mostrar(n) {
+              atual = (n + slides.length) % slides.length;
+              slides.forEach((s, i) => s.classList.toggle("slide--ativo", i === atual));
+              dots.forEach((d, i) => d.classList.toggle("slideshow__dot--ativo", i === atual));
+              if (contador) contador.textContent = String(atual + 1);
+            }
+            $$(".slideshow__seta", ss).forEach((btn) =>
+              btn.addEventListener("click", () => mostrar(atual + Number(btn.dataset.dir)))
+            );
+            dots.forEach((d) =>
+              d.addEventListener("click", () => mostrar(Number(d.dataset.i)))
+            );
+            mostrar(0);
+          });
         }
 
         /* Abre/fecha cada mini resumo na setinha e dispara a animação das
@@ -986,9 +1104,54 @@
               <p class="bloco__texto destaque">${escapeHtml(g.subtema)}</p>
             </div>
             <div class="bloco">
-              <h3 class="bloco__titulo"><span aria-hidden="true">🛠️</span> O que produzimos</h3>
+              <h3 class="bloco__titulo"><span aria-hidden="true">🛠️</span> O que o grupo fez</h3>
               <p class="bloco__texto">${escapeHtml(g.descricao)}</p>
-              ${listaProducoes(g.producoes)}
+              ${g.producoes ? listaProducoes(g.producoes) : ""}
+            </div>
+            ${g.fotos ? slideshowHTML(g) : ""}
+            ${g.quiz ? quizHTML(g) : ""}`;
+        }
+
+        /* Slide de fotos: cada foto num <figure>; setas e bolinhas trocam a ativa. */
+        function slideshowHTML(g) {
+          const slides = g.fotos
+            .map(
+              (f, i) => `
+              <figure class="slide${i === 0 ? " slide--ativo" : ""}" data-i="${i}">
+                <img class="slide__img" src="${escapeHtml(f.src)}"
+                     alt="${escapeHtml(f.legenda || "Foto " + (i + 1))}" loading="lazy" />
+              </figure>`
+            )
+            .join("");
+          const dots = g.fotos
+            .map(
+              (f, i) => `
+              <button class="slideshow__dot${i === 0 ? " slideshow__dot--ativo" : ""}"
+                      type="button" data-i="${i}" aria-label="Ir para a foto ${i + 1}"></button>`
+            )
+            .join("");
+          return `
+            <div class="bloco">
+              <h3 class="bloco__titulo"><span aria-hidden="true">📸</span> Fotos do projeto</h3>
+              <div class="slideshow" data-slideshow>
+                <div class="slideshow__palco">${slides}</div>
+                <button class="slideshow__seta slideshow__seta--ant" type="button" data-dir="-1" aria-label="Foto anterior">‹</button>
+                <button class="slideshow__seta slideshow__seta--prox" type="button" data-dir="1" aria-label="Próxima foto">›</button>
+                <span class="slideshow__contador"><span data-atual>1</span>/${g.fotos.length}</span>
+              </div>
+              <div class="slideshow__dots">${dots}</div>
+            </div>`;
+        }
+
+        /* Cartão do quiz: descrição + botão que abre o link em nova aba. */
+        function quizHTML(g) {
+          const q = g.quiz;
+          return `
+            <div class="bloco">
+              <h3 class="bloco__titulo"><span aria-hidden="true">🧠</span> ${escapeHtml(q.titulo || "Quiz")}</h3>
+              <p class="bloco__texto">${escapeHtml(q.descricao)}</p>
+              <a class="btn btn--primario quizcard__btn" href="${escapeHtml(q.url)}"
+                 target="_blank" rel="noopener">▶ Abrir o quiz</a>
             </div>`;
         }
 
